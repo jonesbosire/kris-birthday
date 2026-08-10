@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kris's Grove</title>
+<meta name="description" content="A little grove that gets a new photo every birthday." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="sparkle-field" id="sparkle-field"></div>
+
+<header>
+  <div class="eyebrow">happy birthday, again</div>
+  <h1>The <em>Grove</em> of <span id="kris-name">Kris</span></h1>
+  <p class="subhead" id="subhead"></p>
+  <p class="ring-count" id="ring-count"></p>
+  <p class="birthdate-line" id="birthdate-line"></p>
+</header>
+
+<main>
+  <div class="board">
+    <div class="wall-wrap">
+      <div class="wall-sticker" id="easter-egg-sticker" role="button" tabindex="0" aria-label="A little something extra">🎀</div>
+      <div id="wall" class="wall" aria-label="A grove wall of birthday photos"></div>
+    </div>
+    <div class="actions">
+      <button class="action" id="open-latest">Open this year's photo</button>
+      <button class="action glam" id="surprise-me">Surprise me</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  with love (and a little chaos), from <span id="from-name">a friend</span> 🌿
+</footer>
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <p class="ring-year" id="modal-year">Photo 1</p>
+    <p class="note" id="modal-note"></p>
+    <p class="meta" id="modal-meta"></p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

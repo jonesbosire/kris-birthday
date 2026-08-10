@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Caveat:wght@500;700&display=swap');
+
+:root {
+  --soil: #2f2a20;
+  --moss: #5c6b47;
+  --sage: #97a37c;
+  --sand: #efe6d3;
+  --clay: #a85c3e;
+  --berry: #b3729a;
+  --gold: #cba135;
+  --cream: #f8f4e9;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 0%, var(--cream), var(--sand) 60%, #e6e0c8 100%);
+  color: var(--soil);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+.sparkle-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 4.5rem 1.5rem 1rem;
+}
+
+.eyebrow {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--berry);
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  margin: 0.2rem 0 0.6rem;
+  color: var(--soil);
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--clay);
+}
+
+.subhead {
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--moss);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.ring-count {
+  margin-top: 1.6rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--clay);
+}
+
+.birthdate-line {
+  margin-top: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--moss);
+  opacity: 0.75;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.board {
+  max-width: 640px;
+  width: 100%;
+}
+
+.wall-wrap {
+  position: relative;
+  padding: 1rem 0.5rem;
+}
+
+.wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1rem 0.9rem;
+  padding: 0.5rem 0 1rem;
+}
+
+.polaroid {
+  --rot: 0deg;
+  width: 128px;
+  background: #fffdf8;
+  padding: 0.55rem 0.55rem 0.9rem;
+  border-radius: 3px;
+  box-shadow: 0 6px 16px rgba(47, 42, 32, 0.18);
+  transform: rotate(var(--rot));
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.polaroid::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 46px;
+  height: 18px;
+  background: rgba(203, 161, 53, 0.55);
+  transform: translateX(-50%) rotate(-3deg);
+  border-radius: 1px;
+}
+
+.polaroid:nth-child(3n)::before {
+  background: rgba(179, 114, 154, 0.5);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.polaroid:nth-child(3n+1)::before {
+  background: rgba(151, 163, 124, 0.55);
+  transform: translateX(-50%) rotate(-5deg);
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: rotate(var(--rot)) scale(1.06);
+  box-shadow: 0 10px 22px rgba(47, 42, 32, 0.26);
+  outline: none;
+  z-index: 2;
+}
+
+.polaroid.latest {
+  box-shadow: 0 8px 20px rgba(203, 161, 53, 0.4), 0 0 0 2px rgba(203, 161, 53, 0.5);
+}
+
+.photo-area {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-icon {
+  font-size: 2.1rem;
+  filter: drop-shadow(0 2px 3px rgba(47, 42, 32, 0.15));
+}
+
+.caption {
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--soil);
+  margin-top: 0.45rem;
+}
+
+.wall-sticker {
+  position: absolute;
+  top: -6px;
+  right: 6px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transform: rotate(12deg);
+  transition: transform 0.2s ease;
+  z-index: 3;
+}
+
+.wall-sticker:hover,
+.wall-sticker:focus-visible {
+  transform: rotate(12deg) scale(1.15);
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+button.action {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--moss);
+  background: transparent;
+  color: var(--moss);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+button.action:hover {
+  background: var(--moss);
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+button.action.glam {
+  border-color: var(--berry);
+  color: var(--berry);
+}
+
+button.action.glam:hover {
+  background: var(--berry);
+  color: var(--cream);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(47, 42, 32, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: var(--cream);
+  border-radius: 22px;
+  max-width: 30rem;
+  width: 100%;
+  padding: 2.2rem 2rem 1.8rem;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(47, 42, 32, 0.3);
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.25s ease;
+  border: 1px solid rgba(168, 92, 62, 0.25);
+}
+
+.modal-backdrop.open .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal .ring-year {
+  font-family: var(--font-hand);
+  color: var(--berry);
+  font-size: 1.3rem;
+  margin: 0 0 0.4rem;
+}
+
+.modal .note {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--soil);
+  margin: 0 0 1.2rem;
+  white-space: pre-line;
+}
+
+.modal .meta {
+  font-size: 0.85rem;
+  color: var(--moss);
+  margin: 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1.1rem;
+  border: none;
+  background: none;
+  font-size: 1.3rem;
+  color: var(--moss);
+  cursor: pointer;
+  line-height: 1;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1.5rem 1.5rem 3rem;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: var(--moss);
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  border-radius: 2px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 480px) {
+  header { padding-top: 3rem; }
+  .modal { padding: 1.8rem 1.4rem 1.4rem; }
+}
